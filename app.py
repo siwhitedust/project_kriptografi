@@ -72,21 +72,10 @@ tab1, tab2, tab3, tab4 = st.tabs(
 # TAB 1: VISUALISASI HMAC
 with tab1:
     st.subheader("Pembangkitan Payload Autentikasi (HMAC-SHA256)")
-    col1, col2 = st.columns([1, 1])
-    with col1:
-        st.markdown("**Metadata Input:**")
-        st.code(metadata_input, language="text")
-        st.markdown("**HMAC-SHA256 Hex Digest (64 karakter / 32 byte):**")
-        st.code(hex_digest, language="text")
-        st.metric("Kapasitas Blok Gambar", f"{viz_data['total_blocks']} Blok (8x8)")
-        st.metric("Redundansi Penyisipan", f"{viz_data['redundancy_factor']}x Pengulangan")
-
-    with col2:
-        st.markdown("**Peta Visual 256-Bit Watermark (Grid 16x16):**")
-        st.caption("Putih = Bit 1 | Hitam = Bit 0")
-        bit_grid = (hmac_bits.reshape(16, 16) * 255).astype(np.uint8)
-        bit_grid_large = cv2.resize(bit_grid, (320, 320), interpolation=cv2.INTER_NEAREST)
-        st.image(bit_grid_large, caption="Representasi Visual 256-Bit HMAC", width=320)
+    st.markdown("**Metadata Input:**")
+    st.code(metadata_input, language="text")
+    st.markdown("**HMAC-SHA256 Hex Digest (64 karakter / 32 byte):**")
+    st.code(hex_digest, language="text")
 
 # TAB 2: PEMISAHAN KANAL YCbCr
 with tab2:
