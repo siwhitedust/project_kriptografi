@@ -23,7 +23,7 @@ with st.sidebar:
     uploaded_file = st.file_uploader("Unggah Gambar (PNG/JPG)", type=["png", "jpg", "jpeg"])
     metadata_input = st.text_input(
         "Metadata Hak Cipta",
-        value="OWNER:STEEVEN|ID:KARYA-2026-01|YEAR:2026",
+        value="OWNER:BUDI|ID:KARYA-2026-01|YEAR:2026",
     )
     secret_key_input = st.text_input(
         "Secret Key (Kunci Rahasia)",
@@ -43,7 +43,7 @@ with st.sidebar:
 if uploaded_file is not None:
     orig_rgb = np.array(Image.open(uploaded_file).convert("RGB"))
 else:
-    st.info("Belum ada gambar diunggah. Menggunakan gambar uji sintetis 512x512 piksel.")
+    st.info("Belum ada gambar diunggah.")
     x = np.linspace(0, 255, 512, dtype=np.uint8)
     y = np.linspace(255, 0, 512, dtype=np.uint8)
     xv, yv = np.meshgrid(x, y)
